@@ -17,12 +17,13 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.slabsworld.com"),
   title: {
-    default: "Slabs World — Porcelain & Quartz Slabs in the UAE",
+    default: "Slabs World — Porcelain, Quartz & Stone Slabs in Dubai",
     template: "%s | Slabs World UAE",
   },
   description:
-    "Slabs World is a premium supplier of porcelain and quartz slabs in the UAE, with expert material consultation for architects, interior designers, developers, contractors and homeowners. Surfaces that define spaces.",
+    "Slabs World supplies porcelain, quartz, marble and granite slabs in Dubai. Visit the Al Quoz showroom on Sheikh Zayed Road, or contact Nazeer for selection and supply across the UAE.",
   keywords: [
     "porcelain slabs UAE",
     "quartz slabs UAE",
@@ -30,17 +31,20 @@ export const metadata: Metadata = {
     "quartz countertops UAE",
     "large format slabs UAE",
     "kitchen countertop slabs Dubai",
-    "Ava Stone",
+    "LA FABBRICA AVA",
     "Energieker",
     "Leonith",
-    "Leoli",
-    "Specta quartz",
+    "Lioli",
+    "SPECTA quartz",
+    "Al Quoz showroom",
+    "marble slabs Dubai",
+    "granite slabs Dubai",
     "material consultant UAE",
   ],
   openGraph: {
     title: "Slabs World — Surfaces That Define Spaces",
     description:
-      "Premium porcelain & quartz slabs. Expert material guidance. Supplying residential, commercial and hospitality projects across the UAE.",
+      "Porcelain, quartz, marble and granite slabs. Al Quoz showroom in Dubai. Supply across the UAE.",
     type: "website",
     locale: "en_AE",
     siteName: "Slabs World",
@@ -48,8 +52,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Slabs World — Porcelain & Quartz Slabs, UAE",
-    description: "Premium surfaces. Expert material guidance.",
+    title: "Slabs World — Porcelain, Quartz & Stone Slabs, Dubai",
+    description: "Porcelain, quartz, marble and granite slabs. Showroom in Al Quoz, Dubai.",
   },
   robots: { index: true, follow: true },
   icons: {

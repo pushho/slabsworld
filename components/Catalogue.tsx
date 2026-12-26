@@ -4,9 +4,9 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import { products, whatsappLink, type Product } from "@/lib/data";
 
-const materials = ["All materials", "Porcelain", "Quartz"] as const;
-const colourFamilies = ["All colours", "White", "Black", "Beige", "Grey"] as const;
-const finishes = ["All finishes", "Polished", "Matte", "Satin"] as const;
+const materials = ["All materials", "Porcelain", "Quartz", "Natural Stone"] as const;
+const colourFamilies = ["All colours", "White", "Black", "Beige", "Grey", "Blue"] as const;
+const finishes = ["All finishes", "Glossy", "Matt", "Confirm"] as const;
 
 function FilterRow({
   label,
@@ -31,7 +31,7 @@ function FilterRow({
           }`}
           aria-pressed={value === o}
         >
-          {o}
+          {o === "Confirm" ? "Ask us" : o}
         </button>
       ))}
     </div>
@@ -46,7 +46,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
 
   return (
     <article className="group flex flex-col border border-line bg-white transition-all duration-300 hover:-translate-y-1 hover:border-ink/25 hover:shadow-[0_20px_45px_-20px_rgba(12,10,8,0.35)]">
-      <div className="relative aspect-[4/3] overflow-hidden bg-stone-bg">
+      <div className="relative aspect-[3/4] overflow-hidden bg-stone-bg">
         <Image
           src={product.image}
           alt={`${product.name} ${product.material.toLowerCase()} slab — ${product.colour}`}
@@ -74,13 +74,14 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
           </div>
           <div>
             <dt className="font-display text-[10px] font-bold uppercase tracking-[0.18em] text-ink/40">Finish</dt>
-            <dd className="mt-1 font-semibold text-ink/80">{product.finish}</dd>
+            <dd className="mt-1 font-semibold text-ink/80">{product.finish === "Confirm" ? "Ask us" : product.finish}</dd>
           </div>
         </dl>
 
-        <p className="mt-3.5 text-[13px] leading-relaxed text-ink/55">{product.applications.join("  ·  ")}</p>
+        <p className="mt-3 text-[12.5px] leading-relaxed text-ink/50">{product.spec}</p>
+        <p className="mt-2 text-[13px] leading-relaxed text-ink/55">{product.applications.join("  ·  ")}</p>
 
-        <div className="mt-auto flex items-stretch gap-2 pt-6">
+        <div className="mt-auto flex items-stretch gap-2 pt-6 pr-16 sm:pr-0">
           <button
             onClick={enquire}
             className="h-12 flex-1 bg-ink px-4 font-display text-[13px] font-bold text-white transition-colors hover:bg-gold hover:text-ink"
@@ -143,12 +144,12 @@ export default function Catalogue() {
             </h2>
           </div>
           <p className="max-w-sm text-[15px] leading-relaxed text-ink/60">
-            This is an enquiry catalogue. Choose a slab and send an enquiry. We will confirm availability, size and specification.
+            These are catalogue designs from our current collections. Choose a slab and send an enquiry. We will confirm availability, format and specification. A listing is not a stock commitment.
           </p>
         </div>
 
         {/* Filters */}
-        <div className="mt-12 divide-y divide-line border border-line bg-white px-5 sm:px-6">
+        <div className="mt-12 divide-y divide-line border border-line bg-white px-5 pr-20 sm:px-6 sm:pr-6">
           <div className="py-4"><FilterRow label="Material" options={materials} value={material} onChange={setMaterial} /></div>
           <div className="py-4"><FilterRow label="Brand" options={brandOptions} value={brand} onChange={setBrand} /></div>
           <div className="grid gap-x-8 lg:grid-cols-2">
@@ -187,7 +188,7 @@ export default function Catalogue() {
         )}
 
         <p className="mt-8 text-xs leading-relaxed text-ink/45">
-          Images show example surfaces. Confirm colour, finish, size, thickness and availability with our team before you specify a slab.
+          Design availability, finishes and dimensions are subject to confirmation. Natural-stone photographs on this page are illustrative. View the physical slab before ordering.
         </p>
       </div>
     </section>

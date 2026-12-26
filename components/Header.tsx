@@ -28,13 +28,13 @@ export default function Header() {
     return () => {
       document.body.style.overflow = "";
     };
-  }, [open ]);
+  }, [open]);
 
   return (
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-          scrolled ? "bg-ink/95 shadow-[0_1px_0_rgba(214,166,53,0.25)] backdrop-blur-md" : "bg-transparent"
+          scrolled ? "bg-ink shadow-[0_1px_0_rgba(214,166,53,0.25)]" : "bg-ink lg:bg-transparent"
         }`}
       >
         <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
@@ -51,9 +51,6 @@ export default function Header() {
                 {l.label}
               </a>
             ))}
-            <a href="#consultation" className="link-line font-display text-[13px] font-semibold tracking-[0.06em] text-white/85 transition hover:text-white">
-              Consultation
-            </a>
           </nav>
 
           <div className="flex items-center gap-3">
@@ -84,7 +81,7 @@ export default function Header() {
       <div className={`fixed inset-0 z-40 bg-ink transition-all duration-500 lg:hidden ${open ? "visible opacity-100" : "invisible opacity-0"}`}>
         <div className="flex h-full flex-col justify-between px-6 pb-10 pt-28">
           <nav className="flex flex-col gap-2" aria-label="Mobile">
-            {[...navLinks, { label: "Consultation", href: "#consultation" }].map((l, i) => (
+            {navLinks.map((l, i) => (
               <a
                 key={l.href}
                 href={l.href}
@@ -100,7 +97,7 @@ export default function Header() {
             <a href="#enquiry" onClick={() => setOpen(false)} className="flex items-center justify-center gap-2 bg-gold px-6 py-4 font-display text-sm font-bold text-ink">
               Project enquiry <ArrowUpRight />
             </a>
-            <p className="mt-5 text-center text-sm text-white/50">Porcelain &amp; quartz slabs · United Arab Emirates</p>
+            <p className="mt-5 text-center text-sm text-white/50">Porcelain, quartz and stone · Al Quoz, Dubai</p>
           </div>
         </div>
       </div>

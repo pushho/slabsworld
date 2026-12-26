@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { applications, brands } from "@/lib/data";
+import { CONTACT, applications, brands, whatsappLink } from "@/lib/data";
 
 const img = (id: string, w = 1200) => `https://images.unsplash.com/${id}?q=80&w=${w}&auto=format&fit=crop`;
 
@@ -7,13 +7,13 @@ export function BrandMarquee() {
   const row = [...brands, ...brands];
   return (
     <div className="overflow-hidden border-b border-white/10 bg-ink py-5">
-      <p className="sr-only">Brands: Ava Stone, EK Energieker, Leonith, Leoli, Specta</p>
+      <p className="sr-only">Brands: LA FABBRICA AVA, ENERGIEKER, LEONITH, LIOLI, SPECTA</p>
       <div className="animate-marquee flex w-max items-center gap-10 pr-10" aria-hidden="true">
         {row.map((b, i) => (
           <span key={i} className="flex items-center gap-10 whitespace-nowrap">
             <span className="font-display text-lg font-extrabold tracking-[0.14em] text-white/85">
               {b.name.toUpperCase()}
-              {b.name === "EK" && <span className="ml-2 text-[11px] font-semibold tracking-[0.2em] text-white/40">ENERGIEKER</span>}
+              {b.full && <span className="ml-2 text-[11px] font-semibold tracking-[0.2em] text-white/40">{b.full.toUpperCase()}</span>}
             </span>
             <span className="inline-block h-2 w-2 rotate-45 bg-gold" aria-hidden />
           </span>
@@ -33,17 +33,17 @@ export function Intro() {
               <span className="inline-block h-px w-10 bg-gold" /> Slabs World · UAE
             </p>
             <h2 className="font-display mt-5 text-4xl font-black leading-[1.04] tracking-tight sm:text-[54px]">
-              Porcelain and quartz slabs,
+              See the material.
               <br />
-              with <span className="text-gold-dark">material advice.</span>
+              Make the <span className="text-gold-dark">selection.</span>
             </h2>
           </div>
           <div className="flex flex-col justify-end lg:col-span-5">
             <p className="text-[16px] leading-relaxed text-ink/70">
-              Slabs World supplies porcelain and quartz slabs for homes, commercial projects and interior work across the UAE.
+              Slabs World supplies porcelain, quartz, marble and granite slabs to homeowners, designers, architects, contractors and developers across the UAE.
             </p>
             <p className="mt-4 text-[16px] leading-relaxed text-ink/70">
-              We also help you choose the surface, colour, finish, size and specification that suit the project.
+              Compare colours, veining and finishes at our Al Quoz showroom on Sheikh Zayed Road, then confirm availability and supply for the project.
             </p>
             <a href="#about" className="link-line font-display mt-6 w-fit text-sm font-bold text-ink">
               About Slabs World →
@@ -71,19 +71,27 @@ export function Materials() {
   const cards = [
     {
       name: "Porcelain Slabs",
-      brands: "Ava Stone · EK (Energieker) · Leonith · Leoli",
-      text: "Porcelain slabs for kitchens, bathrooms, walls, floors and feature surfaces.",
-      points: ["Kitchen countertops and islands", "Wall cladding and feature walls", "Flooring"],
-      image: img("photo-1600210492486-724fe5c67fb0"),
-      alt: "Porcelain slabs in a residential interior",
+      brands: "LA FABBRICA AVA · ENERGIEKER · LEONITH · LIOLI",
+      text: "Large-format porcelain slabs and tiles for kitchens, bathrooms, walls, floors and furniture. A marble-look porcelain is not natural marble.",
+      points: ["Kitchen surfaces and islands", "Wall cladding and feature walls", "Flooring"],
+      image: "/slabs/statuario-pearl.jpg",
+      alt: "Leonith Statuario Pearl porcelain slab",
     },
     {
       name: "Quartz Slabs",
-      brands: "Specta",
-      text: "Quartz slabs for kitchens, bathrooms and other interior surfaces.",
-      points: ["Kitchen countertops and islands", "Bathroom vanities", "Residential and commercial interiors"],
-      image: img("photo-1541123437800-1bb1317badc2"),
-      alt: "Quartz kitchen island and countertop",
+      brands: "SPECTA",
+      text: "Engineered quartz for indoor kitchens, islands and vanity tops. Engineered quartz and natural quartzite are different materials. Follow the selected product’s heat and care guidance.",
+      points: ["Kitchen countertops and islands", "Bathroom vanities", "Indoor residential and commercial work"],
+      image: "/slabs/quartz-slab.jpg",
+      alt: "Quartz slab displayed for selection",
+    },
+    {
+      name: "Natural Stone",
+      brands: "Marble · Granite · Quartzite · Onyx · Travertine",
+      text: "Natural stone slabs, including marble, granite, quartzite, onyx and travertine. Each slab varies. Ask for current photographs, finish options and usable dimensions.",
+      points: ["Floors, walls and vanity tops", "Stairs and furniture", "Crema Marfil as a Spanish cream-beige reference"],
+      image: "/slabs/crema-marfil.jpg",
+      alt: "Illustrative cream-beige stone slab, not current stock",
     },
   ];
   return (
@@ -93,17 +101,17 @@ export function Materials() {
           <span className="inline-block h-px w-10 bg-gold" /> Materials
         </p>
         <h2 className="font-display mt-4 max-w-2xl text-4xl font-black leading-[1.02] tracking-tight sm:text-5xl">
-          Porcelain slabs <span className="text-gold-dark">and quartz slabs.</span>
+          Porcelain, quartz <span className="text-gold-dark">and natural stone.</span>
         </h2>
 
-        <div className="mt-12 grid gap-5 lg:grid-cols-2">
+        <div className="mt-12 grid gap-5 lg:grid-cols-3">
           {cards.map((c, i) => (
-            <article key={c.name} className={`group border border-line bg-white ${i === 1 ? "lg:mt-12" : ""}`}>
+            <article key={c.name} className="group flex flex-col border border-line bg-white">
               <div className="relative aspect-[16/9] overflow-hidden">
-                <Image src={c.image} alt={c.alt} fill sizes="(max-width: 1024px) 100vw, 50vw" className="img-editorial object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                <Image src={c.image} alt={c.alt} fill sizes="(max-width: 1024px) 100vw, 33vw" className="img-editorial object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]" />
                 <span className="font-display absolute right-5 top-4 text-5xl font-black text-white/85 drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">0{i + 1}</span>
               </div>
-              <div className="p-6 sm:p-8">
+              <div className="flex flex-1 flex-col p-6 sm:p-8">
                 <h3 className="font-display text-3xl font-extrabold tracking-tight">{c.name}</h3>
                 <p className="mt-2.5 font-display text-[11px] font-bold uppercase tracking-[0.14em] text-gold-dark">{c.brands}</p>
                 <p className="mt-4 text-[15px] leading-relaxed text-ink/65">{c.text}</p>
@@ -114,7 +122,7 @@ export function Materials() {
                     </li>
                   ))}
                 </ul>
-                <a href="#products" className="mt-7 inline-flex items-center gap-3">
+                <a href="#products" className="mt-auto inline-flex items-center gap-3 pt-7">
                   <span className="flex h-10 w-10 items-center justify-center bg-ink text-white transition-colors group-hover:bg-gold group-hover:text-ink">→</span>
                   <span className="font-display text-sm font-bold">Browse {c.name.toLowerCase()}</span>
                 </a>
@@ -141,7 +149,7 @@ export function Brands() {
             </h2>
           </div>
           <p className="max-w-sm text-[15px] leading-relaxed text-ink/60">
-            Porcelain brands: Ava Stone, EK (Energieker), Leonith and Leoli. Quartz brand: Specta.
+            Porcelain: LA FABBRICA AVA, Energieker, Leonith and Lioli. Quartz: SPECTA. Catalogue listings do not confirm current local stock.
           </p>
         </div>
 
@@ -158,6 +166,7 @@ export function Brands() {
                   {b.name}
                   {b.full && <span className="ml-3 align-middle font-body text-sm font-semibold text-ink/40">{b.full}</span>}
                 </span>
+                <span className="mt-1 block max-w-xl text-sm leading-relaxed text-ink/55">{b.note}</span>
               </span>
               <span className="hidden items-center gap-3 sm:flex">
                 <span className="eyebrow text-ink/45">{b.material}</span>
@@ -212,10 +221,10 @@ export function Applications() {
 
 export function Consultation() {
   const steps = [
-    ["Send project details", "Share the application, photos or drawings, quantities, location and timeline."],
-    ["Review options", "We suggest porcelain and quartz options by colour, finish, size and specification."],
-    ["Confirm the material", "You confirm the slab, finish and dimensions for the project."],
-    ["Supply the slabs", "We supply the material for your project across the UAE."],
+    ["Understand the use", "We review the space, design intent, intended use and specification with your project team."],
+    ["Align the material", "We compare finishes, slab formats and quantities, then confirm product details and availability before ordering."],
+    ["Plan cuts and finishes", "We can arrange cut-to-size slabs and finishes to agreed drawings, with fabrication coordinated as required."],
+    ["Coordinated supply", "We coordinate packing, handling and phased delivery around lead times and site access."],
   ];
   return (
     <section id="consultation" className="scroll-mt-20 bg-ink py-20 text-white sm:py-28">
@@ -229,7 +238,7 @@ export function Consultation() {
               Help choosing the <span className="text-gold">right slab.</span>
             </h2>
             <p className="mt-5 max-w-md text-[15px] leading-relaxed text-white/65">
-              We help architects, designers, contractors and homeowners choose porcelain or quartz, finish, size and specification for the project.
+              Share your preferred look, finish and quantity. We help with selection, sourcing and supply for homes and projects across the UAE.
             </p>
             <div className="mt-9 grid grid-cols-2 gap-4">
               <div className="border border-white/15 p-5">
@@ -287,19 +296,77 @@ export function About() {
               material <span className="text-gold-dark">consultant.</span>
             </h2>
             <p className="mt-6 text-[16px] leading-relaxed text-ink/70">
-              Slabs World is a premium supplier of porcelain and quartz slabs in the UAE. We also provide material consultation.
+              Slabs World connects slab collections with residential and commercial projects across the UAE.
             </p>
             <p className="mt-4 text-[16px] leading-relaxed text-ink/70">
-              We supply slabs. We do not manufacture or install them. We help customers choose the surface, colour, finish, size and specification for the project.
+              We supply marble, granite, quartz, porcelain and natural stone, including slabs and tiles. Recommendations consider intended use, dimensions, thickness, finish, quantity and availability — not appearance alone.
             </p>
             <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-              {["Porcelain and quartz slabs", "Material consultation", "Trade and homeowner enquiries", "Residential, commercial and hospitality projects", "Supply across the UAE", "Brands: Ava Stone, EK, Leonith, Leoli, Specta"].map((t) => (
+              {["Porcelain, quartz, marble and granite", "Showroom in Al Quoz, Dubai", "Trade and homeowner enquiries", "Full slabs or prepared pieces", "Supply across the UAE", "Brands: AVA, Energieker, Leonith, Lioli, SPECTA"].map((t) => (
                 <li key={t} className="flex items-start gap-3 text-sm text-ink/75">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" /> {t}
                 </li>
               ))}
             </ul>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Showroom() {
+  return (
+    <section id="showroom" className="scroll-mt-20 border-t border-line bg-stone-bg py-20 sm:py-28">
+      <div className="mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
+        <div className="lg:col-span-6">
+          <p className="eyebrow flex items-center gap-3 text-gold-dark">
+            <span className="inline-block h-px w-10 bg-gold" /> Al Quoz Showroom
+          </p>
+          <h2 className="font-display mt-4 text-4xl font-black leading-[1.04] tracking-tight sm:text-5xl">
+            Visit the showroom
+            <br />
+            or contact <span className="text-gold-dark">{CONTACT.name}</span>.
+          </h2>
+          <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-ink/70">
+            Compare colours, veining and finishes at our Al Quoz showroom on Sheikh Zayed Road. Please schedule a time so we can confirm which samples and slabs are available to view.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href={whatsappLink("Hello Slabs World, I would like to arrange a showroom visit in Al Quoz.")} target="_blank" rel="noreferrer" className="bg-ink px-6 py-3.5 font-display text-sm font-bold text-white hover:bg-gold hover:text-ink">
+              WhatsApp {CONTACT.name}
+            </a>
+            <a href={`mailto:${CONTACT.email}`} className="border border-ink/20 px-6 py-3.5 font-display text-sm font-bold hover:border-gold">
+              Email {CONTACT.name}
+            </a>
+          </div>
+        </div>
+        <div className="border border-line bg-white p-6 sm:p-8 lg:col-span-6">
+          <dl className="space-y-6">
+            <div>
+              <dt className="eyebrow text-ink/40">Telephone</dt>
+              <dd className="mt-2 font-display text-2xl font-extrabold">
+                <a href={CONTACT.phoneHref} className="hover:text-gold-dark">{CONTACT.phoneDisplay}</a>
+              </dd>
+            </div>
+            <div>
+              <dt className="eyebrow text-ink/40">Email</dt>
+              <dd className="mt-2 text-[16px]">
+                <a href={`mailto:${CONTACT.email}`} className="hover:text-gold-dark">{CONTACT.email}</a>
+              </dd>
+            </div>
+            <div>
+              <dt className="eyebrow text-ink/40">Address</dt>
+              <dd className="mt-2 text-[16px] leading-relaxed text-ink/75">
+                {CONTACT.addressLines.map((line) => (
+                  <span key={line} className="block">{line}</span>
+                ))}
+                <span className="mt-1 block text-sm text-ink/50">{CONTACT.poBox}</span>
+              </dd>
+            </div>
+          </dl>
+          <a href={CONTACT.mapsUrl} target="_blank" rel="noreferrer" className="link-line font-display mt-8 inline-block text-sm font-bold">
+            Open in Google Maps →
+          </a>
         </div>
       </div>
     </section>

@@ -1,175 +1,219 @@
-export const WHATSAPP_NUMBER = "971500000000"; // TODO: replace with the Slabs World WhatsApp number
+export const CONTACT = {
+  name: "Nazeer",
+  email: "nazeer@slabsworld.com",
+  phoneDisplay: "+971 56 604 3350",
+  phoneHref: "tel:+971566043350",
+  whatsapp: "971566043350",
+  poBox: "P.O. Box 786",
+  addressLines: [
+    "RKM Warehouse No. 70 & 71,",
+    "4th Street, Al Quoz,",
+    "behind Tesla Showroom,",
+    "Sheikh Zayed Road,",
+    "Dubai, UAE",
+  ],
+  mapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=RKM+Warehouse+Al+Quoz+Sheikh+Zayed+Road+Dubai",
+} as const;
+
+export const WHATSAPP_NUMBER = CONTACT.whatsapp;
 export const whatsappLink = (text: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
 export type Product = {
   id: string;
   name: string;
-  material: "Porcelain" | "Quartz";
+  material: "Porcelain" | "Quartz" | "Natural Stone";
   brand: string;
   colour: string;
-  colourFamily: "White" | "Black" | "Beige" | "Grey";
-  finish: "Polished" | "Matte" | "Satin";
+  colourFamily: "White" | "Black" | "Beige" | "Grey" | "Blue";
+  finish: "Glossy" | "Matt" | "Confirm";
+  spec: string;
   applications: string[];
   image: string;
 };
 
-const img = (id: string, w = 1000) =>
+const img = (id: string, w = 1100) =>
   `https://images.unsplash.com/${id}?q=80&w=${w}&auto=format&fit=crop`;
 
-export const HERO_IMAGE = img("photo-1600566752355-35792bedcfea", 1800);
+export const HERO_IMAGE = "/hero-villa.jpg";
 
 export const products: Product[] = [
   {
-    id: "white-gold-veining",
-    name: "White with gold veining",
-    material: "Porcelain",
-    brand: "Ava Stone",
-    colour: "White, gold veining",
-    colourFamily: "White",
-    finish: "Polished",
-    applications: ["Feature walls", "Kitchen islands", "Wall cladding"],
-    image: img("photo-1556911220-bff31c812dba"),
-  },
-  {
-    id: "white-grey-veining",
-    name: "White with grey veining",
-    material: "Porcelain",
-    brand: "EK · Energieker",
-    colour: "White, grey veining",
-    colourFamily: "White",
-    finish: "Polished",
-    applications: ["Kitchen countertops", "Bathroom vanities", "Flooring"],
-    image: img("photo-1484154218962-a197022b5858"),
-  },
-  {
-    id: "black-gold-veining",
-    name: "Black with gold veining",
+    id: "statuario-pearl",
+    name: "Statuario Pearl",
     material: "Porcelain",
     brand: "Leonith",
-    colour: "Black, gold veining",
-    colourFamily: "Black",
-    finish: "Polished",
-    applications: ["Feature walls", "Commercial spaces", "Hospitality"],
-    image: img("photo-1616486338812-3dadae4b4ace"),
-  },
-  {
-    id: "beige-linear",
-    name: "Beige with linear texture",
-    material: "Porcelain",
-    brand: "Leoli",
-    colour: "Beige, linear",
-    colourFamily: "Beige",
-    finish: "Matte",
-    applications: ["Flooring", "Wall cladding", "Residential interiors"],
-    image: img("photo-1600607687939-ce8a6c25118c"),
-  },
-  {
-    id: "charcoal-stone",
-    name: "Charcoal stone effect",
-    material: "Porcelain",
-    brand: "EK · Energieker",
-    colour: "Charcoal, stone effect",
-    colourFamily: "Grey",
-    finish: "Matte",
-    applications: ["Flooring", "Feature walls", "Commercial spaces"],
-    image: img("photo-1517248135467-4c7edcad34c4"),
-  },
-  {
-    id: "ivory-soft",
-    name: "Ivory",
-    material: "Porcelain",
-    brand: "Ava Stone",
-    colour: "Ivory",
-    colourFamily: "Beige",
-    finish: "Satin",
-    applications: ["Bathroom vanities", "Feature walls", "Hospitality"],
-    image: img("photo-1584622650111-993a426fbf0a"),
-  },
-  {
-    id: "quartz-white-gold",
-    name: "White quartz with gold veining",
-    material: "Quartz",
-    brand: "Specta",
-    colour: "White, gold veining",
+    colour: "White, silver-grey veining",
     colourFamily: "White",
-    finish: "Polished",
-    applications: ["Kitchen countertops", "Kitchen islands", "Bathroom vanities"],
-    image: img("photo-1556912167-f556f1f39fdf"),
+    finish: "Glossy",
+    spec: "1600 × 3200 mm · 12 mm · India · SKU 01SWLN1S2P",
+    applications: ["Feature walls", "Vanity surrounds", "Furniture surfaces"],
+    image: "/slabs/statuario-pearl.jpg",
   },
   {
-    id: "quartz-white-grey",
-    name: "White quartz with grey veining",
+    id: "statuario-pearl-matt",
+    name: "Statuario Pearl — Matt",
+    material: "Porcelain",
+    brand: "Leonith",
+    colour: "White, silver-grey veining",
+    colourFamily: "White",
+    finish: "Matt",
+    spec: "1600 × 3200 mm · 12 mm · View Leonith catalogue",
+    applications: ["Feature walls", "Vanity surrounds", "Furniture surfaces"],
+    image: "/slabs/statuario-pearl-matt-2.jpg",
+  },
+  {
+    id: "arabescato-gold",
+    name: "Arabescato Gold",
+    material: "Porcelain",
+    brand: "Leonith",
+    colour: "White, gold and grey veining",
+    colourFamily: "White",
+    finish: "Matt",
+    spec: "Confirm format and availability with our team",
+    applications: ["Feature walls", "Kitchen surfaces", "Bathrooms"],
+    image: "/slabs/arabescato-gold.jpg",
+  },
+  {
+    id: "marquina-nero",
+    name: "Marquina Nero",
+    material: "Porcelain",
+    brand: "Leonith",
+    colour: "Black, white veining",
+    colourFamily: "Black",
+    finish: "Matt",
+    spec: "Confirm format and availability with our team",
+    applications: ["Feature walls", "Commercial interiors", "Furniture surfaces"],
+    image: "/slabs/marquina-nero.jpg",
+  },
+  {
+    id: "luxor-blue",
+    name: "Luxor Blue",
+    material: "Porcelain",
+    brand: "Leonith",
+    colour: "Blue, gold and grey movement",
+    colourFamily: "Blue",
+    finish: "Confirm",
+    spec: "Catalogue design · Confirm format, finish and availability",
+    applications: ["Feature walls", "Hospitality interiors"],
+    image: "/slabs/luxor-blue.jpg",
+  },
+  {
+    id: "taj-mahal",
+    name: "Taj Mahal",
+    material: "Porcelain",
+    brand: "Leonith",
+    colour: "Warm cream stone look",
+    colourFamily: "Beige",
+    finish: "Matt",
+    spec: "Warm stone-look design · Confirm format and availability",
+    applications: ["Floors", "Walls", "Residential interiors"],
+    image: "/slabs/taj-mahal.jpg",
+  },
+  {
+    id: "specta-quartz",
+    name: "SPECTA quartz",
     material: "Quartz",
-    brand: "Specta",
-    colour: "White, grey veining",
+    brand: "SPECTA",
+    colour: "Compare designs in the SPECTA catalogue",
     colourFamily: "Grey",
-    finish: "Polished",
-    applications: ["Kitchen countertops", "Bathroom vanities", "Residential interiors"],
-    image: img("photo-1620626011761-996317b8d101"),
+    finish: "Confirm",
+    spec: "Engineered quartz · Indoor kitchens, islands and vanities",
+    applications: ["Kitchen countertops", "Kitchen islands", "Bathroom vanities"],
+    image: "/slabs/quartz-slab.jpg",
+  },
+  {
+    id: "crema-marfil",
+    name: "Crema Marfil",
+    material: "Natural Stone",
+    brand: "Natural stone",
+    colour: "Spanish cream-beige with natural variation",
+    colourFamily: "Beige",
+    finish: "Confirm",
+    spec: "Natural stone · Typical origin Alicante, Spain · Confirm the supplied batch · Illustrative image",
+    applications: ["Interior floors", "Wall cladding", "Stairs", "Bathroom vanity tops"],
+    image: "/slabs/crema-marfil-close.jpg",
   },
 ];
 
 export const brands = [
   {
-    name: "Ava Stone",
-    material: "Porcelain Slabs",
+    name: "LA FABBRICA AVA",
+    full: "AVASTONE",
+    material: "Italian porcelain",
+    note: "Italian ceramic surfaces, with AVASTONE large-format porcelain for worktops, bathrooms, furniture and architectural slabs. Marble and stone names describe the look; the material is porcelain.",
   },
   {
-    name: "EK",
-    full: "Energieker",
-    material: "Porcelain Slabs",
+    name: "ENERGIEKER",
+    material: "Italian porcelain",
+    note: "Italian porcelain for floors, walls, outdoor living and large-format design. Confirm suitability for the exact product.",
   },
   {
-    name: "Leonith",
-    material: "Porcelain Slabs",
+    name: "LEONITH",
+    material: "Glossy & matt porcelain",
+    note: "Porcelain from Morbi, Gujarat, India, in glossy and matt finishes, including Statuario Pearl, Arabescato Gold, Marquina Nero, Luxor Blue and Taj Mahal.",
   },
   {
-    name: "Leoli",
-    material: "Porcelain Slabs",
+    name: "LIOLI",
+    material: "Large-format porcelain",
+    note: "Large-format porcelain for floors, walls, cladding and architectural interiors. Formats include 1600×3200 mm and 1200×2400 mm.",
   },
   {
-    name: "Specta",
-    material: "Quartz Slabs",
+    name: "SPECTA",
+    material: "Engineered quartz",
+    note: "Engineered quartz from India’s ARL Group for indoor kitchen countertops, islands and vanity tops.",
   },
 ];
 
 export const applications = [
   {
-    title: "Kitchen Countertops & Islands",
-    text: "Slabs for kitchen counters and islands.",
-    image: img("photo-1556911220-bff31c812dba", 1100),
+    title: "Kitchens & Worktops",
+    text: "Worktops, islands and splashbacks. Compare quartz, porcelain, granite and marble for the kitchen.",
+    image: img("photo-1556912167-f556f1f39fdf"),
     tag: "Kitchens",
   },
   {
-    title: "Bathroom Vanities",
-    text: "Slabs for bathroom vanities and wet areas.",
-    image: img("photo-1620626011761-996317b8d101", 1100),
+    title: "Bathrooms",
+    text: "Vanity tops and shower walls for a coordinated bathroom palette.",
+    image: img("photo-1584622650111-993a426fbf0a"),
     tag: "Bathrooms",
   },
   {
-    title: "Wall Cladding & Feature Walls",
-    text: "Porcelain slabs for interior walls.",
-    image: img("photo-1600210492486-724fe5c67fb0", 1100),
-    tag: "Walls",
-  },
-  {
-    title: "Flooring",
-    text: "Porcelain slabs for residential and commercial floors.",
-    image: img("photo-1600607687920-ce8a6c25118c", 1100),
+    title: "Floors & Stairs",
+    text: "Flooring and stair treads. Confirm finish and slip suitability for the exact product.",
+    image: "/slabs/natural-stone.jpg",
     tag: "Floors",
   },
   {
-    title: "Commercial & Hospitality",
-    text: "Slabs for hotels, restaurants, retail and workplaces.",
-    image: img("photo-1517248135467-4c7edcad34c4", 1100),
+    title: "Walls & Features",
+    text: "Feature walls and TV backdrops.",
+    image: img("photo-1600210492486-724fe5c67fb0"),
+    tag: "Walls",
+  },
+  {
+    title: "Furniture",
+    text: "Dining tables, coffee tables and fitted furniture tops.",
+    image: img("photo-1616486338812-3dadae4b4ace"),
+    tag: "Furniture",
+  },
+  {
+    title: "Commercial",
+    text: "Reception desks, retail counters and commercial interiors.",
+    image: img("photo-1517248135467-4c7edcad34c4"),
     tag: "Commercial",
   },
   {
-    title: "Residential Interiors",
-    text: "Slabs for villas, apartments and home renovations.",
-    image: img("photo-1615874959474-d609969a20ed", 1100),
-    tag: "Residential",
+    title: "Outdoor",
+    text: "Terraces and landscaping. Confirm outdoor suitability for the exact product.",
+    image: img("photo-1600585154340-be6161a56a0c"),
+    tag: "Outdoor",
+  },
+  {
+    title: "Façades",
+    text: "External cladding and path features. Confirm the product and installation system.",
+    image: img("photo-1600566752355-35792bedcfea"),
+    tag: "Façades",
   },
 ];
 
@@ -177,5 +221,6 @@ export const navLinks = [
   { label: "Products", href: "#products" },
   { label: "Brands", href: "#brands" },
   { label: "Applications", href: "#applications" },
+  { label: "Showroom", href: "#showroom" },
   { label: "About", href: "#about" },
 ];

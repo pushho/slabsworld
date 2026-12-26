@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { HERO_IMAGE } from "@/lib/data";
+import { CONTACT, HERO_IMAGE } from "@/lib/data";
 
 export default function Hero() {
   return (
@@ -8,25 +8,26 @@ export default function Hero() {
       <div className="relative h-[46vh] min-h-[340px] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[58%]">
         <Image
           src={HERO_IMAGE}
-          alt="Architectural interior with large-format porcelain slab wall cladding"
+          alt="Finished interior with large-format marble-look wall and floor surfaces"
           fill
-          priority
+          preload
+          fetchPriority="high"
           sizes="(max-width: 1024px) 100vw, 58vw"
-          className="img-editorial animate-kenburns object-cover"
+          className="img-editorial animate-kenburns object-cover object-[72%_center]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent lg:bg-gradient-to-r lg:from-ink lg:via-ink/35 lg:to-transparent" />
         {/* Vertical label, as in the reference */}
         <p className="absolute right-5 top-1/2 hidden -translate-y-1/2 rotate-180 font-display text-[10px] font-bold tracking-[0.42em] text-white/70 [writing-mode:vertical-rl] lg:block">
-          PORTFOLIO — PORCELAIN &amp; QUARTZ
+          PORCELAIN · QUARTZ · STONE
         </p>
       </div>
 
       {/* Content */}
       <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col justify-end pb-14 pt-12 lg:min-h-[100svh] lg:justify-center lg:py-36">
+        <div className="flex flex-col justify-end pb-28 pt-12 lg:min-h-[100svh] lg:justify-center lg:py-36">
           <p className="eyebrow animate-fade-up mb-6 flex items-center gap-3 text-gold">
             <span className="inline-block h-px w-10 bg-gold" />
-            Porcelain &amp; quartz slabs · UAE
+            Al Quoz showroom · Dubai
           </p>
 
           <h1 className="font-display max-w-[10ch] text-[15vw] font-black leading-[0.92] tracking-[-0.02em] sm:text-7xl lg:text-[104px] xl:text-[118px]">
@@ -38,10 +39,10 @@ export default function Hero() {
           </h1>
 
           <p className="animate-fade-up delay-300 mt-7 max-w-md text-lg leading-relaxed text-white/75 sm:text-xl">
-            Premium slab supplier and material consultant for projects across the UAE.
+            Marble, granite, quartz and porcelain slabs for homes and projects across the UAE.
           </p>
 
-          <div className="animate-fade-up delay-400 mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
+          <div className="animate-fade-up delay-400 mt-10 flex flex-col items-start gap-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8">
             <a href="#products" className="group inline-flex items-center gap-4">
               <span className="flex h-14 w-14 items-center justify-center bg-gold text-ink transition-transform duration-300 group-hover:translate-x-1">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5" aria-hidden>
@@ -50,8 +51,8 @@ export default function Hero() {
               </span>
               <span className="font-display text-[15px] font-bold tracking-[0.02em] text-white">View products</span>
             </a>
-            <a href="#consultation" className="link-line font-display text-[15px] font-semibold text-white/80 hover:text-white">
-              Request consultation
+            <a href="#showroom" className="link-line font-display text-[15px] font-semibold text-white/80 hover:text-white">
+              Visit the showroom
             </a>
           </div>
 
@@ -59,8 +60,8 @@ export default function Hero() {
           <dl className="mt-14 grid max-w-xl grid-cols-3 divide-x divide-white/15 border-y border-white/15 lg:mt-20">
             {[
               ["05", "Partner brands"],
-              ["02", "Porcelain & quartz"],
-              ["UAE", "Supply & advice"],
+              ["Al Quoz", "Showroom on Sheikh Zayed Road"],
+              ["UAE", "Supply across the Emirates"],
             ].map(([v, l]) => (
               <div key={l} className="px-4 py-4 first:pl-0 sm:px-5">
                 <dt className="sr-only">{l}</dt>
@@ -69,6 +70,12 @@ export default function Hero() {
               </div>
             ))}
           </dl>
+          <p className="mt-4 text-sm text-white/50">
+            Call {CONTACT.name} on{" "}
+            <a href={CONTACT.phoneHref} className="text-white/80 hover:text-gold">
+              {CONTACT.phoneDisplay}
+            </a>
+          </p>
         </div>
       </div>
     </section>

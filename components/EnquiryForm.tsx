@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { whatsappLink } from "@/lib/data";
+import { CONTACT, whatsappLink } from "@/lib/data";
 
 const clientTypes = ["Architect", "Interior designer", "Developer", "Contractor", "Fit-out company", "Fabricator", "Homeowner", "Other"];
 const emirates = ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras Al Khaimah", "Fujairah", "Umm Al Quwain", "Outside UAE"];
@@ -32,7 +32,7 @@ export default function EnquiryForm() {
   const summary = `Hello Slabs World, I would like to make a project enquiry.\n\nName: ${form.name}\nContact: ${form.contact}\nI am a: ${form.type}\nProject location: ${form.location}\nInterested in: ${product || form.interest}\n\nProject details: ${form.message || "—"}`;
 
   return (
-    <section id="enquiry" className="scroll-mt-20 bg-ink py-20 text-white sm:py-28">
+    <section id="enquiry" className="scroll-mt-20 bg-ink py-20 pb-28 text-white sm:py-28">
       <div className="mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:grid-cols-[1fr_1.15fr] lg:gap-20 lg:px-12">
         <div>
           <p className="eyebrow flex items-center gap-3 text-gold">
@@ -44,7 +44,7 @@ export default function EnquiryForm() {
             <span className="text-gold">enquiry.</span>
           </h2>
           <p className="mt-5 max-w-md text-[15px] leading-relaxed text-white/65">
-            Tell us the application, quantities and preferred look. We will reply with suitable materials, finishes and specification details.
+            Send the design reference, quantity, drawings and required dates. {CONTACT.name} will confirm availability, supply scope and lead time.
           </p>
 
           <ul className="mt-10 space-y-5">
@@ -66,7 +66,7 @@ export default function EnquiryForm() {
           </ul>
 
           <a
-            href={whatsappLink("Hello Slabs World, I would like to enquire about porcelain / quartz slabs for my project.")}
+            href={whatsappLink("Hello Slabs World, I would like to enquire about slabs for my project.")}
             target="_blank"
             rel="noreferrer"
             className="mt-10 inline-flex items-center gap-3 border border-white/25 px-6 py-3.5 font-display text-sm font-bold transition hover:border-[#25d366] hover:bg-[#25d366]"
@@ -74,7 +74,7 @@ export default function EnquiryForm() {
             <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden>
               <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z" />
             </svg>
-            Chat on WhatsApp
+            WhatsApp {CONTACT.name}
           </a>
         </div>
 
@@ -145,7 +145,7 @@ export default function EnquiryForm() {
                 <label className="block">
                   <span className="eyebrow mb-2 block text-white/50">I am interested in</span>
                   <select value={form.interest} onChange={set("interest")} className={`${inputCls} [&>option]:text-ink`}>
-                    {["Porcelain slabs", "Quartz slabs", "Both porcelain & quartz", "Not sure — need consultation"].map((t) => (
+                    {["Porcelain slabs", "Quartz slabs", "Natural stone", "Not sure — need advice"].map((t) => (
                       <option key={t}>{t}</option>
                     ))}
                   </select>
@@ -153,7 +153,7 @@ export default function EnquiryForm() {
               )}
               <label className="block">
                 <span className="eyebrow mb-2 block text-white/50">Project details</span>
-                <textarea value={form.message} onChange={set("message")} rows={5} placeholder="Application (e.g. kitchen island, villa flooring), approximate area, preferred colours or finishes, timeline…" className={`${inputCls} resize-none`} />
+                <textarea value={form.message} onChange={set("message")} rows={5} placeholder="Material or design reference, application, approximate quantity, preferred finish, drawings if available, location and required dates…" className={`${inputCls} resize-none`} />
               </label>
               <button type="submit" className="group flex w-full items-center justify-center gap-2 bg-gold px-6 py-4 font-display text-sm font-bold text-ink transition hover:bg-white">
                 Send enquiry
