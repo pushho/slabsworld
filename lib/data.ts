@@ -143,26 +143,36 @@ export const brands = [
     full: "AVASTONE",
     material: "Italian porcelain",
     note: "Italian ceramic surfaces, with AVASTONE large-format porcelain for worktops, bathrooms, furniture and architectural slabs. Marble and stone names describe the look; the material is porcelain.",
+    image: "/brands/ava.jpg",
+    alt: "Large-format white porcelain slab displayed in a bright showroom",
   },
   {
     name: "ENERGIEKER",
     material: "Italian porcelain",
     note: "Italian porcelain for floors, walls, outdoor living and large-format design. Confirm suitability for the exact product.",
+    image: "/brands/energieker.jpg",
+    alt: "Living room with large-format porcelain floors and walls",
   },
   {
     name: "LEONITH",
     material: "Glossy & matt porcelain",
     note: "Porcelain from Morbi, Gujarat, India, in glossy and matt finishes, including Statuario Pearl, Arabescato Gold, Marquina Nero, Luxor Blue and Taj Mahal.",
+    image: "/brands/leonith.jpg",
+    alt: "Gold-veined porcelain slab displayed on a stone plinth in a showroom",
   },
   {
     name: "LIOLI",
     material: "Large-format porcelain",
     note: "Large-format porcelain for floors, walls, cladding and architectural interiors. Formats include 1600×3200 mm and 1200×2400 mm.",
+    image: "/brands/lioli.jpg",
+    alt: "Large-format porcelain slabs standing in a showroom",
   },
   {
     name: "SPECTA",
     material: "Engineered quartz",
     note: "Engineered quartz from India’s ARL Group for indoor kitchen countertops, islands and vanity tops.",
+    image: "/brands/specta.jpg",
+    alt: "Kitchen island finished in pale grey engineered quartz",
   },
 ];
 

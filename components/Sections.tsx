@@ -1,4 +1,5 @@
 import Image from "next/image";
+import BrandExplorer from "@/components/BrandExplorer";
 import { CONTACT, applications, brands, whatsappLink } from "@/lib/data";
 
 const img = (id: string, w = 1200) => `https://images.unsplash.com/${id}?q=80&w=${w}&auto=format&fit=crop`;
@@ -24,43 +25,78 @@ export function BrandMarquee() {
 }
 
 export function Intro() {
+  const shots = [
+    {
+      src: "/intro/slab-selection.jpg",
+      alt: "Marble and stone slabs standing for selection in a showroom",
+      label: "Slab selection",
+      sizes: "(max-width: 767px) 100vw, (max-width: 1023px) 100vw, 48vw",
+      className: "aspect-[4/3] md:col-span-2 lg:col-span-1 lg:aspect-auto",
+      position: "object-[center_42%]",
+    },
+    {
+      src: "/intro/material-detail.jpg",
+      alt: "Close-up of white marble with gold veining",
+      label: "Material detail",
+      sizes: "(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 24vw",
+      className: "aspect-[3/4] lg:aspect-auto",
+      position: "object-center",
+    },
+    {
+      src: "/intro/bathroom-vanity.jpg",
+      alt: "Marble bathroom vanity with gold tap",
+      label: "Bathroom vanities",
+      sizes: "(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 28vw",
+      className: "aspect-[3/4] lg:aspect-auto",
+      position: "object-[center_58%]",
+    },
+  ];
+
   return (
-    <section className="py-20 sm:py-28">
+    <section className="bg-stone-bg py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+        <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
             <p className="eyebrow flex items-center gap-3 text-gold-dark">
               <span className="inline-block h-px w-10 bg-gold" /> Slabs World · UAE
             </p>
-            <h2 className="font-display mt-5 text-4xl font-black leading-[1.04] tracking-tight sm:text-[54px]">
+            <h2 className="font-display mt-5 text-[40px] font-black leading-[0.98] tracking-tight sm:text-[56px] lg:text-[64px]">
               See the material.
               <br />
               Make the <span className="text-gold-dark">selection.</span>
             </h2>
           </div>
-          <div className="flex flex-col justify-end lg:col-span-5">
-            <p className="text-[16px] leading-relaxed text-ink/70">
+          <div className="lg:col-span-5 lg:pb-1 lg:pt-8">
+            <p className="text-[16px] leading-relaxed text-ink/75">
               Slabs World supplies porcelain, quartz, marble and granite slabs to homeowners, designers, architects, contractors and developers across the UAE.
             </p>
-            <p className="mt-4 text-[16px] leading-relaxed text-ink/70">
+            <p className="mt-4 text-[16px] leading-relaxed text-ink/75">
               Compare colours, veining and finishes at our Al Quoz showroom on Sheikh Zayed Road, then confirm availability and supply for the project.
             </p>
-            <a href="#about" className="link-line font-display mt-6 w-fit text-sm font-bold text-ink">
-              About Slabs World →
+            <a href="#about" className="mt-6 inline-flex w-fit items-center gap-2 font-display text-sm font-bold text-ink">
+              <span className="border-b border-ink pb-0.5">About Slabs World</span>
+              <span className="text-gold-dark" aria-hidden>
+                →
+              </span>
             </a>
           </div>
         </div>
 
-        {/* Asymmetric image pair */}
-        <div className="mt-14 grid gap-5 md:grid-cols-12">
-          <div className="group relative aspect-[16/10] overflow-hidden md:col-span-8">
-            <Image src={img("photo-1600210492486-724fe5c67fb0")} alt="Interior with slab wall and floor surfaces" fill sizes="(max-width: 768px) 100vw, 66vw" className="img-editorial object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-            <span className="absolute bottom-4 left-4 bg-ink/85 px-3 py-1.5 font-display text-[10px] font-bold tracking-[0.22em] text-white backdrop-blur">WALL CLADDING · FLOORING</span>
-          </div>
-          <div className="group relative aspect-[16/10] overflow-hidden md:col-span-4 md:mt-16">
-            <Image src={img("photo-1584622650111-993a426fbf0a")} alt="Bathroom vanity" fill sizes="(max-width: 768px) 100vw, 33vw" className="img-editorial object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-            <span className="absolute bottom-4 left-4 bg-ink/85 px-3 py-1.5 font-display text-[10px] font-bold tracking-[0.22em] text-white backdrop-blur">BATHROOM VANITIES</span>
-          </div>
+        <div className="mt-12 grid gap-2.5 sm:gap-3 md:grid-cols-2 lg:mt-16 lg:h-[min(48vw,500px)] lg:grid-cols-[1.72fr_0.82fr_1.08fr]">
+          {shots.map((shot) => (
+            <figure key={shot.label} className={`group relative overflow-hidden ${shot.className}`}>
+              <Image
+                src={shot.src}
+                alt={shot.alt}
+                fill
+                sizes={shot.sizes}
+                className={`img-editorial object-cover transition-transform duration-700 group-hover:scale-[1.03] ${shot.position}`}
+              />
+              <figcaption className="absolute bottom-3 left-3 bg-ink px-2.5 py-1 font-display text-[10px] font-bold uppercase tracking-[0.18em] text-white">
+                {shot.label}
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>
@@ -95,7 +131,7 @@ export function Materials() {
     },
   ];
   return (
-    <section className="border-y border-line bg-white py-20 sm:py-28">
+    <section className="border-y border-line bg-white py-18">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <p className="eyebrow flex items-center gap-3 text-gold-dark">
           <span className="inline-block h-px w-10 bg-gold" /> Materials
@@ -137,7 +173,7 @@ export function Materials() {
 
 export function Brands() {
   return (
-    <section id="brands" className="scroll-mt-20 bg-stone-bg py-20 sm:py-28">
+    <section id="brands" className="scroll-mt-20 bg-stone-bg py-16 sm:py-20">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -153,28 +189,7 @@ export function Brands() {
           </p>
         </div>
 
-        <div className="mt-12 border-t border-ink/15">
-          {brands.map((b, i) => (
-            <a
-              key={b.name}
-              href="#products"
-              className="group grid items-center gap-3 border-b border-ink/15 py-6 transition-colors hover:bg-white sm:grid-cols-[64px_1fr_auto] sm:gap-6 sm:px-4"
-            >
-              <span className="font-display text-sm font-bold text-gold-dark">{String(i + 1).padStart(2, "0")}</span>
-              <span>
-                <span className="font-display block text-2xl font-extrabold tracking-tight transition-transform duration-300 group-hover:translate-x-1.5 sm:text-3xl">
-                  {b.name}
-                  {b.full && <span className="ml-3 align-middle font-body text-sm font-semibold text-ink/40">{b.full}</span>}
-                </span>
-                <span className="mt-1 block max-w-xl text-sm leading-relaxed text-ink/55">{b.note}</span>
-              </span>
-              <span className="hidden items-center gap-3 sm:flex">
-                <span className="eyebrow text-ink/45">{b.material}</span>
-                <span className="flex h-10 w-10 items-center justify-center border border-ink/20 transition-all group-hover:border-gold group-hover:bg-gold">↗</span>
-              </span>
-            </a>
-          ))}
-        </div>
+        <BrandExplorer />
       </div>
     </section>
   );

@@ -38,9 +38,9 @@ export default function Home() {
         <Materials />
         <Catalogue />
         <Brands />
-        <Applications />
+        {/* <Applications /> */}
         <Consultation />
-        <About />
+        {/* <About /> */}
         <Showroom />
         <EnquiryForm />
       </main>

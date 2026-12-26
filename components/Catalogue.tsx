@@ -46,7 +46,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
 
   return (
     <article className="group flex flex-col border border-line bg-white transition-all duration-300 hover:-translate-y-1 hover:border-ink/25 hover:shadow-[0_20px_45px_-20px_rgba(12,10,8,0.35)]">
-      <div className="relative aspect-[3/4] overflow-hidden bg-stone-bg">
+      <div className="relative aspect-[5/4] overflow-hidden bg-stone-bg">
         <Image
           src={product.image}
           alt={`${product.name} ${product.material.toLowerCase()} slab — ${product.colour}`}
@@ -130,7 +130,7 @@ export default function Catalogue() {
   };
 
   return (
-    <section id="products" className="scroll-mt-20 bg-stone-bg py-20 sm:py-28">
+    <section id="products" className="scroll-mt-20 bg-stone-bg py-18">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">
