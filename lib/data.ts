@@ -228,7 +228,7 @@ export const applications = [
 ];
 
 export const navLinks = [
-  { label: "Products", href: "/#products" },
+  { label: "Collections", href: "/collections" },
   { label: "Brands", href: "/#brands" },
   { label: "Applications", href: "/#applications" },
   { label: "Showroom", href: "/about#showroom" },

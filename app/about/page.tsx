@@ -124,7 +124,7 @@ function Cover() {
             <p>We supply marble, granite, quartz, porcelain and natural stone to homeowners, designers, architects, contractors and developers.</p>
           </div>
           <div className="animate-fade-up delay-400 flex flex-col items-start gap-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 lg:col-span-5 lg:justify-end">
-            <Link href="/#products" className="group inline-flex items-center gap-4">
+            <Link href="/collections" className="group inline-flex items-center gap-4">
               <span className="flex h-14 w-14 items-center justify-center bg-gold text-ink transition-transform duration-300 group-hover:translate-x-1">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5" aria-hidden>
                   <path d="M4 12h16m-6-6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
@@ -276,7 +276,7 @@ function Principles() {
             <p className="mt-4 flex-1 text-[15px] leading-relaxed text-white/70">
               We select for end use, material character and suitable specifications, with clear guidance on natural variation, product details and agreed finishes.
             </p>
-            <Link href="/#products" className="link-line mt-8 w-fit font-display text-sm font-bold text-white">
+            <Link href="/collections" className="link-line mt-8 w-fit font-display text-sm font-bold text-white">
               Explore our materials →
             </Link>
           </div>

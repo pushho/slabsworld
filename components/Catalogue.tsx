@@ -105,28 +105,34 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
   );
 }
 
-export default function Catalogue() {
-  const [material, setMaterial] = useState<string>("All materials");
+export default function Catalogue({ initialMaterial = "All materials" }: { initialMaterial?: string }) {
+  const [material, setMaterial] = useState<string>(
+    (materials as readonly string[]).includes(initialMaterial) ? initialMaterial : "All materials",
+  );
   const [brand, setBrand] = useState<string>("All brands");
   const [colour, setColour] = useState<string>("All colours");
   const [finish, setFinish] = useState<string>("All finishes");
+  const [query, setQuery] = useState("");
 
   const brandOptions = useMemo(() => ["All brands", ...Array.from(new Set(products.map((p) => p.brand)))], []);
 
+  const q = query.trim().toLowerCase();
   const filtered = products.filter(
     (p) =>
       (material === "All materials" || p.material === material) &&
       (brand === "All brands" || p.brand === brand) &&
       (colour === "All colours" || p.colourFamily === colour) &&
-      (finish === "All finishes" || p.finish === finish),
+      (finish === "All finishes" || p.finish === finish) &&
+      (!q || [p.name, p.brand, p.material, p.colour, p.finish, ...p.applications].join(" ").toLowerCase().includes(q)),
   );
 
-  const hasFilters = material !== "All materials" || brand !== "All brands" || colour !== "All colours" || finish !== "All finishes";
+  const hasFilters = material !== "All materials" || brand !== "All brands" || colour !== "All colours" || finish !== "All finishes" || q !== "";
   const reset = () => {
     setMaterial("All materials");
     setBrand("All brands");
     setColour("All colours");
     setFinish("All finishes");
+    setQuery("");
   };
 
   return (
@@ -148,8 +154,29 @@ export default function Catalogue() {
           </p>
         </div>
 
-        {/* Filters */}
+        {/* Search + filters */}
         <div className="mt-12 divide-y divide-line border border-line bg-white px-5 pr-20 sm:px-6 sm:pr-6">
+          <div className="flex flex-wrap items-center gap-2 py-4">
+            <label htmlFor="slab-search" className="eyebrow mr-2 w-24 shrink-0 text-ink/45">Search</label>
+            <div className="relative min-w-[220px] flex-1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/35" aria-hidden>
+                <circle cx="11" cy="11" r="7" /><path d="m20 20-3.8-3.8" strokeLinecap="round" />
+              </svg>
+              <input
+                id="slab-search"
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search by name, brand, colour or use — e.g. Statuario, kitchen, blue…"
+                className="w-full border border-line bg-stone-bg py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-ink/35 transition focus:border-gold focus:bg-white focus:outline-none"
+              />
+            </div>
+            {query && (
+              <button onClick={() => setQuery("")} className="font-display text-sm font-bold text-gold-dark underline-offset-4 hover:underline">
+                Clear search
+              </button>
+            )}
+          </div>
           <div className="py-4"><FilterRow label="Material" options={materials} value={material} onChange={setMaterial} /></div>
           <div className="py-4"><FilterRow label="Brand" options={brandOptions} value={brand} onChange={setBrand} /></div>
           <div className="grid gap-x-8 lg:grid-cols-2">

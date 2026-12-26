@@ -113,6 +113,7 @@ export function Materials() {
       points: ["Kitchen surfaces and islands", "Wall cladding and feature walls", "Flooring"],
       image: "/slabs/statuario-pearl.jpg",
       alt: "Leonith Statuario Pearl porcelain slab",
+      href: "/collections?material=Porcelain#products",
     },
     {
       name: "Quartz Slabs",
@@ -121,6 +122,7 @@ export function Materials() {
       points: ["Kitchen countertops and islands", "Bathroom vanities", "Indoor residential and commercial work"],
       image: "/slabs/quartz-slab.jpg",
       alt: "Quartz slab displayed for selection",
+      href: "/collections?material=Quartz#products",
     },
     {
       name: "Natural Stone",
@@ -129,6 +131,7 @@ export function Materials() {
       points: ["Floors, walls and vanity tops", "Stairs and furniture", "Crema Marfil as a Spanish cream-beige reference"],
       image: "/slabs/crema-marfil.jpg",
       alt: "Illustrative cream-beige stone slab, not current stock",
+      href: "/collections?material=Natural%20Stone#products",
     },
   ];
   return (
@@ -159,7 +162,7 @@ export function Materials() {
                     </li>
                   ))}
                 </ul>
-                <Link href="/#products" className="mt-auto inline-flex items-center gap-3 pt-7">
+                <Link href={c.href} className="mt-auto inline-flex items-center gap-3 pt-7">
                   <span className="flex h-10 w-10 items-center justify-center bg-ink text-white transition-colors group-hover:bg-gold group-hover:text-ink">→</span>
                   <span className="font-display text-sm font-bold">Browse {c.name.toLowerCase()}</span>
                 </Link>
