@@ -32,7 +32,7 @@ export default function EnquiryForm() {
   const summary = `Hello Slabs World, I would like to make a project enquiry.\n\nName: ${form.name}\nContact: ${form.contact}\nI am a: ${form.type}\nProject location: ${form.location}\nInterested in: ${product || form.interest}\n\nProject details: ${form.message || "—"}`;
 
   return (
-    <section id="enquiry" className="scroll-mt-20 bg-ink py-20 pb-28 text-white sm:py-28">
+    <section id="enquiry" className="scroll-mt-20 bg-stone-bg py-20 pb-28 text-black sm:py-28">
       <div className="mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:grid-cols-[1fr_1.15fr] lg:gap-20 lg:px-12">
         <div>
           <p className="eyebrow flex items-center gap-3 text-gold">
@@ -43,7 +43,7 @@ export default function EnquiryForm() {
             <br />
             <span className="text-gold">enquiry.</span>
           </h2>
-          <p className="mt-5 max-w-md text-[15px] leading-relaxed text-white/65">
+          <p className="mt-5 max-w-md text-[15px] leading-relaxed text-black/65">
             Send the design reference, quantity, drawings and required dates. {CONTACT.name} will confirm availability, supply scope and lead time.
           </p>
 
@@ -59,7 +59,7 @@ export default function EnquiryForm() {
                 </span>
                 <span>
                   <span className="font-display block text-[15px] font-bold">{t}</span>
-                  <span className="mt-0.5 block text-sm leading-relaxed text-white/55">{d}</span>
+                  <span className="mt-0.5 block text-sm leading-relaxed text-black/55">{d}</span>
                 </span>
               </li>
             ))}
@@ -69,7 +69,7 @@ export default function EnquiryForm() {
             href={whatsappLink("Hello Slabs World, I would like to enquire about slabs for my project.")}
             target="_blank"
             rel="noreferrer"
-            className="mt-10 inline-flex items-center gap-3 border border-white/25 px-6 py-3.5 font-display text-sm font-bold transition hover:border-[#25d366] hover:bg-[#25d366]"
+            className="mt-10 inline-flex items-center gap-3 border border-black/25 px-6 py-3.5 font-display text-sm font-bold transition hover:border-[#25d366] hover:bg-[#25d366]"
           >
             <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden>
               <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z" />
@@ -78,7 +78,7 @@ export default function EnquiryForm() {
           </a>
         </div>
 
-        <div className="border border-white/15 bg-ink-2 p-6 sm:p-8">
+        <div className="border border-black/15 bg-ink-2 p-6 sm:p-8">
           {sent ? (
             <div className="flex h-full min-h-[420px] flex-col items-center justify-center text-center">
               <span className="flex h-16 w-16 rotate-45 items-center justify-center border-2 border-gold">

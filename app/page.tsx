@@ -41,7 +41,7 @@ export default function Home() {
         {/* <Applications /> */}
         <Consultation />
         {/* <About /> */}
-        <Showroom />
+        {/* <Showroom /> */}
         <EnquiryForm />
       </main>
       <Footer />
