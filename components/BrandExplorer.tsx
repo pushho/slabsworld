@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { brands } from "@/lib/data";
 
@@ -64,9 +65,9 @@ export default function BrandExplorer() {
             <p className="font-display mt-1 text-3xl font-black tracking-tight sm:text-4xl">{brand.name}</p>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-white/75">{brand.note}</p>
-          <a href="#products" className="font-display w-fit border-b border-gold pb-0.5 text-sm font-bold text-white hover:text-gold">
+          <Link href="/#products" className="font-display w-fit border-b border-gold pb-0.5 text-sm font-bold text-white hover:text-gold">
             Explore collection ↗
-          </a>
+          </Link>
         </div>
       </div>
     </div>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { CONTACT, brands, navLinks, whatsappLink } from "@/lib/data";
 
 export default function Footer() {
@@ -7,9 +8,9 @@ export default function Footer() {
       <div className="mx-auto max-w-[1440px] px-5 py-16 pb-24 sm:px-8 lg:px-12 lg:pb-16">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <a href="#top" className="inline-block" aria-label="Slabs World — back to top">
+            <Link href="/" className="inline-block" aria-label="Slabs World — home">
               <Image src="/logo-on-dark.png" alt="Slabs World" width={528} height={506} className="h-28 w-auto" />
-            </a>
+            </Link>
             <p className="font-display mt-6 text-2xl font-extrabold tracking-tight">
               Surfaces that <span className="text-gold">define</span> spaces.
             </p>
@@ -23,7 +24,7 @@ export default function Footer() {
             <ul className="mt-5 space-y-3">
               {[...navLinks, { label: "Project enquiry", href: "#enquiry" }].map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="text-sm text-white/65 transition hover:text-gold">{l.label}</a>
+                  <Link href={l.href} className="text-sm text-white/65 transition hover:text-gold">{l.label}</Link>
                 </li>
               ))}
             </ul>
@@ -34,9 +35,9 @@ export default function Footer() {
             <ul className="mt-5 space-y-3">
               {brands.map((b) => (
                 <li key={b.name}>
-                  <a href="#brands" className="text-sm text-white/65 transition hover:text-gold">
+                  <Link href="/#brands" className="text-sm text-white/65 transition hover:text-gold">
                     {b.name} · {b.material}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

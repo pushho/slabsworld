@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { CONTACT, HERO_IMAGE } from "@/lib/data";
 
 export default function Hero() {
@@ -51,9 +52,9 @@ export default function Hero() {
               </span>
               <span className="font-display text-[15px] font-bold tracking-[0.02em] text-white">View products</span>
             </a>
-            <a href="#showroom" className="link-line font-display text-[15px] font-semibold text-white/80 hover:text-white">
+            <Link href="/about#showroom" className="link-line font-display text-[15px] font-semibold text-white/80 hover:text-white">
               Visit the showroom
-            </a>
+            </Link>
           </div>
 
           {/* Factual strip — portfolio at a glance */}

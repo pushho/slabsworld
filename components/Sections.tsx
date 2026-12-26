@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import BrandExplorer from "@/components/BrandExplorer";
 import { CONTACT, applications, brands, whatsappLink } from "@/lib/data";
 
@@ -73,12 +74,12 @@ export function Intro() {
             <p className="mt-4 text-[16px] leading-relaxed text-ink/75">
               Compare colours, veining and finishes at our Al Quoz showroom on Sheikh Zayed Road, then confirm availability and supply for the project.
             </p>
-            <a href="#about" className="mt-6 inline-flex w-fit items-center gap-2 font-display text-sm font-bold text-ink">
+            <Link href="/about" className="mt-6 inline-flex w-fit items-center gap-2 font-display text-sm font-bold text-ink">
               <span className="border-b border-ink pb-0.5">About Slabs World</span>
               <span className="text-gold-dark" aria-hidden>
                 →
               </span>
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -158,10 +159,10 @@ export function Materials() {
                     </li>
                   ))}
                 </ul>
-                <a href="#products" className="mt-auto inline-flex items-center gap-3 pt-7">
+                <Link href="/#products" className="mt-auto inline-flex items-center gap-3 pt-7">
                   <span className="flex h-10 w-10 items-center justify-center bg-ink text-white transition-colors group-hover:bg-gold group-hover:text-ink">→</span>
                   <span className="font-display text-sm font-bold">Browse {c.name.toLowerCase()}</span>
-                </a>
+                </Link>
               </div>
             </article>
           ))}

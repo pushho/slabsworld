@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { navLinks } from "@/lib/data";
 
@@ -38,18 +39,18 @@ export default function Header() {
         }`}
       >
         <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
-          <a href="#top" className="flex items-center gap-3" aria-label="Slabs World — home">
+          <Link href="/" className="flex items-center gap-3" aria-label="Slabs World — home">
             <Image src="/logo-mark.png" alt="" width={337} height={367} className="h-10 w-auto" priority />
             <span className="font-display text-[17px] font-black leading-none tracking-[0.08em] text-white">
               SLABS&nbsp;WORLD
             </span>
-          </a>
+          </Link>
 
           <nav className="hidden items-center gap-9 lg:flex" aria-label="Primary">
             {navLinks.map((l) => (
-              <a key={l.href} href={l.href} className="link-line font-display text-[13px] font-semibold tracking-[0.06em] text-white/85 transition hover:text-white">
+              <Link key={l.href} href={l.href} className="link-line font-display text-[13px] font-semibold tracking-[0.06em] text-white/85 transition hover:text-white">
                 {l.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -82,7 +83,7 @@ export default function Header() {
         <div className="flex h-full flex-col justify-between px-6 pb-10 pt-28">
           <nav className="flex flex-col gap-2" aria-label="Mobile">
             {navLinks.map((l, i) => (
-              <a
+              <Link
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
@@ -90,7 +91,7 @@ export default function Header() {
               >
                 <span className="mr-3 align-middle font-body text-xs font-bold text-gold">0{i + 1}</span>
                 {l.label}
-              </a>
+              </Link>
             ))}
           </nav>
           <div>
